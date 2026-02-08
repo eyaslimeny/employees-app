@@ -1,0 +1,35 @@
+# ==========================================
+# GITIGNORE GLOBAL (Django + Angular)
+# ==========================================
+
+# --- SYSTEM ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- BACKEND (Django: employee-app-back) ---
+employee-app-back/venv/
+employee-app-back/env/
+employee-app-back/__pycache__/
+employee-app-back/*.py[cod]
+employee-app-back/*$py.class
+employee-app-back/.env
+employee-app-back/db.sqlite3
+employee-app-back/media/
+employee-app-back/static_root/
+
+# --- FRONTEND (Angular: employee-app-front) ---
+employee-app-front/node_modules/
+employee-app-front/dist/
+employee-app-front/.angular/
+employee-app-front/.editorconfig
+employee-app-front/npm-debug.log*
+employee-app-front/yarn-error.log*
+employee-app-front/.sauce/
+employee-app-front/src/environments/environment.prod.ts
+
+# --- TESTS & COVERAGE ---
+employee-app-back/htmlcov/
+employee-app-back/.tox/
+employee-app-front/coverage/

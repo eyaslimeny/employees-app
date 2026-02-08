@@ -1,0 +1,15 @@
+# Angular
+employee-app/node_modules/
+employee-app/dist/
+employee-app/.angular/
+
+# Django
+employee-app-back/__pycache__/
+employee-app-back/db.sqlite3
+employee-app-back/staticfiles/
+employee-app-back/media/
+
+# IDE
+.vscode/
+.idea/
+*.log
