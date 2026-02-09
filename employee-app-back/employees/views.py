@@ -1,24 +1,20 @@
-from django.shortcuts import render
-from rest_framework import viewsets
-from rest_framework.decorators import api_view
+from rest_framework import viewsets, status
+from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
-from rest_framework import status
+from rest_framework.permissions import IsAuthenticated
 from .models import Employee
 from .serializers import EmployeeSerializer
-from rest_framework.decorators import api_view
-from rest_framework.response import Response
-
-
-# Create your views here.
 
 
 class EmployeeViewSet(viewsets.ModelViewSet):
+    permission_classes = [IsAuthenticated]
     queryset = Employee.objects.all()
     serializer_class = EmployeeSerializer
 
 
 # READ + CREATE
 @api_view(['GET', 'POST'])
+@permission_classes([IsAuthenticated])
 def employee_list_create(request):
     if request.method == 'GET':
         employees = Employee.objects.all()
@@ -35,6 +31,7 @@ def employee_list_create(request):
 
 # UPDATE + DELETE
 @api_view(['PUT', 'DELETE'])
+@permission_classes([IsAuthenticated])
 def employee_update_delete(request, pk):
     try:
         employee = Employee.objects.get(id=pk)
@@ -46,7 +43,7 @@ def employee_update_delete(request, pk):
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data)
-        return Response(serializer.errors)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     if request.method == 'DELETE':
         employee.delete()
